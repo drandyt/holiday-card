@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Holidays &amp; Happy New Year — Interactive Holiday Card</title>
+  <title>Happy Holidays!</title>
   <style>
     :root {
       --sky-top: #060d1d;
@@ -309,8 +309,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
+    }
+
+    #sound-toggle {
+      min-width: 104px;
+      justify-content: center;
+    }
+
+    #motion-toggle {
+      min-width: 148px;
+      justify-content: center;
     }
 
     .motion-btn {
@@ -645,6 +655,7 @@
       width: min(94vw, 560px);
       max-height: 88dvh;
       overflow-y: auto;
+      scrollbar-gutter: stable;
       border-radius: 16px;
       padding: 24px 24px 24px;
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.68);
@@ -744,6 +755,10 @@
       font-size: 1.03rem;
       line-height: 1.68;
       color: #f4ecda;
+    }
+
+    .card-copy + .card-copy {
+      margin-top: -6px;
     }
 
     .card-signoff {
@@ -1359,8 +1374,21 @@
       color: #2c241b;
     }
 
+    .modal--recipe [role="tabpanel"]:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      min-height: 496px;
+    }
+
+    @media (max-width: 520px) {
+      .modal--recipe [role="tabpanel"]:not([hidden]) {
+        min-height: 455px;
+      }
+    }
+
     .recipe-source-wrap {
-      margin: 12px 0 0;
+      margin: auto 0 0;
+      padding-top: 12px;
       text-align: right;
     }
 
@@ -1552,11 +1580,25 @@
     .motto-slip-wrap {
       perspective: 800px;
       width: 100%;
+      min-height: 168px;
+      display: flex;
+      align-items: stretch;
       margin-bottom: 14px;
+    }
+
+    .motto-slip-wrap:not(.is-revealed) {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .motto-slip {
       position: relative;
+      width: 100%;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       background: linear-gradient(180deg, #fffdf6 0%, #f9f1dc 100%);
       color: #23201b;
       padding: 20px 22px 18px;
@@ -1566,6 +1608,9 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
       text-align: center;
       transform-origin: top center;
+    }
+
+    .motto-slip-wrap.is-revealed .motto-slip {
       animation: slip-unfold 0.5s cubic-bezier(0.22, 1.15, 0.36, 1) both;
     }
 
@@ -1585,6 +1630,10 @@
 
     .motto-setup {
       margin: 0;
+      min-height: 3.1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--font-serif);
       font-size: 1.1rem;
       line-height: 1.5;
@@ -1592,8 +1641,12 @@
     }
 
     .motto-crease {
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       padding-top: 12px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-top: 1.5px dashed #c8b899;
       perspective: 600px;
     }
@@ -1668,6 +1721,14 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    #cracker-primary-btn {
+      min-width: 176px;
+    }
+
+    #pull-cracker-btn {
+      min-width: 146px;
     }
 
     .btn-cracker-secondary {
@@ -1897,6 +1958,9 @@
       border: 1px solid #d5c199;
       padding: 15px 16px 14px;
       margin-bottom: 12px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
     }
 
     .almanac-body-grid {
@@ -1904,11 +1968,22 @@
       grid-template-columns: 1fr;
       gap: 14px;
       align-items: start;
+      flex: 1;
+    }
+
+    .almanac-text-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
 
     @media (min-width: 580px) {
+      .almanac-card {
+        min-height: 380px;
+      }
       .almanac-body-grid {
         grid-template-columns: 215px 1fr;
+        align-items: stretch;
       }
     }
 
@@ -1993,6 +2068,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 5px;
+      margin-top: auto;
+      padding-top: 6px;
     }
 
     .almanac-source a {
@@ -2013,11 +2090,18 @@
       gap: 10px;
     }
 
+    #almanac-prev,
+    #almanac-next {
+      min-width: 126px;
+    }
+
     .almanac-counter {
       font-family: var(--font-serif);
       font-style: italic;
       font-size: 0.86rem;
       color: var(--muted);
+      min-width: 72px;
+      text-align: center;
     }
 
     /* Clean PDF / Print styling for the 2-Page A4 BMPJ Paper */
@@ -2073,16 +2157,12 @@
   <div class="page-shell">
     <header class="top-bar">
       <div class="hero-heading">
-        <h1 id="hero-title" class="hero-title" tabindex="0" role="button" aria-label="Happy Holidays &amp; Happy New Year — click for a festive shimmer wave">
+        <h1 id="hero-title" class="hero-title" tabindex="0" role="button" aria-label="Happy Holidays! Click for a festive shimmer wave">
           <svg class="hero-sparkle hero-sparkle--left" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#ffe8a8"/>
           </svg>
           <span class="hero-word" style="--wi:0">Happy</span>
-          <span class="hero-word" style="--wi:1">Holidays</span>
-          <span class="hero-word" style="--wi:2">&amp;</span>
-          <span class="hero-word" style="--wi:3">Happy</span>
-          <span class="hero-word" style="--wi:4">New</span>
-          <span class="hero-word" style="--wi:5">Year</span>
+          <span class="hero-word" style="--wi:1">Holidays!</span>
           <svg class="hero-sparkle hero-sparkle--right" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#ffe8a8"/>
           </svg>
@@ -2325,20 +2405,20 @@
       const ORNAMENT_ORDER = ["star", "red", "gold", "green", "silver"];
 
       const HOVER_TITLES = {
-        star: "The Tree Star — A warm note for the break",
-        red: "Red Bauble — The British Mince-Pie Journal",
-        gold: "Gold Bauble — Three warm drinks on the hob",
-        green: "Green Bauble — Pull a Christmas cracker",
-        silver: "Silver Bauble — Winter solstice & global festivals"
+        star: "The Tree Star: A warm note for the break",
+        red: "Red Bauble: The British Mince-Pie Journal",
+        gold: "Gold Bauble: Three warm drinks on the hob",
+        green: "Green Bauble: Pull a Christmas cracker",
+        silver: "Silver Bauble: Winter solstice & global festivals"
       };
 
       const PROGRESS_MESSAGES = [
         "Five little things tucked in the branches",
-        "One opened \u2014 four more hiding in the pines",
-        "Two found \u2014 three more tucked away",
-        "Three down \u2014 two still glinting in the branches",
+        "One opened, four more hiding in the pines",
+        "Two found, three more tucked away",
+        "Three down, two still glinting in the branches",
         "Just one left to peek inside",
-        "All five found \u2014 now go put the kettle on"
+        "All five found. Now go put the kettle on!"
       ];
 
       const JOKES = [
@@ -2368,9 +2448,9 @@
           y: 29.5,
           region: "Wiltshire, UK \u2022 ~21 December",
           title: "Stonehenge & Durrington Walls",
-          body: "While summer crowds gather for sunrise, archaeological evidence shows Stonehenge\u2019s main architectural axis frames the winter solstice sunset \u2014 while nearby Durrington Walls\u2019 Southern Circle aligned to the midwinter sunrise around 2500 BCE.",
-          dyk: "Around 90% of excavated bones at Durrington Walls came from pigs slaughtered at roughly nine months old \u2014 placing huge communal banquets squarely at midwinter, with isotope studies showing people and livestock travelled hundreds of miles to attend.",
-          sourceLabel: "English Heritage \u2014 Solstice at Stonehenge",
+          body: "While summer crowds gather for sunrise, archaeological evidence shows Stonehenge\u2019s main architectural axis frames the winter solstice sunset, while nearby Durrington Walls\u2019 Southern Circle aligned to the midwinter sunrise around 2500 BCE.",
+          dyk: "Around 90% of excavated bones at Durrington Walls came from pigs slaughtered at roughly nine months old, placing huge communal banquets squarely at midwinter, with isotope studies showing people and livestock travelled hundreds of miles to attend.",
+          sourceLabel: "English Heritage: Solstice at Stonehenge",
           sourceUrl: "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/solstice/",
           icon: "sun"
         },
@@ -2383,7 +2463,7 @@
           title: "Newgrange (Br\u00fa na B\u00f3inne)",
           body: "Above the entrance of this 5,000-year-old UNESCO passage tomb sits a specially engineered \u2018roof-box\u2019. On clear solstice mornings, a narrow beam of sunrise travels up the 19-metre stone passage to bathe the inner chamber in golden light for roughly 17 minutes.",
           dyk: "Because space inside the Neolithic chamber is tiny, solstice-morning entry is awarded each year through a public lottery managed by Heritage Ireland (OPW), alongside live streams for viewers worldwide.",
-          sourceLabel: "Heritage Ireland \u2014 Br\u00fa na B\u00f3inne & Newgrange",
+          sourceLabel: "Heritage Ireland: Br\u00fa na B\u00f3inne & Newgrange",
           sourceUrl: "https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/",
           icon: "arch"
         },
@@ -2395,8 +2475,8 @@
           region: "Iceland \u2022 24 December",
           title: "J\u00f3lab\u00f3kafl\u00f3\u00f0 (The Book Flood)",
           body: "Every autumn in Iceland, publishers release a flood of new titles listed in the free household B\u00f3kat\u00ed\u00f0indi catalogue. Friends and family exchange books on Christmas Eve and spend the dark winter night curled up reading with mugs of hot chocolate.",
-          dyk: "The modern tradition blossomed during WWII: strict import quotas rationed most consumer gift items, whereas paper remained exempt \u2014 making locally printed books the ideal winter gift, with B\u00f3kat\u00ed\u00f0indi launched in 1944.",
-          sourceLabel: "Visit Iceland \u2014 Christmas in Iceland",
+          dyk: "The modern tradition blossomed during WWII: strict import quotas rationed most consumer gift items, whereas paper remained exempt, making locally printed books the ideal winter gift (with B\u00f3kat\u00ed\u00f0indi launched in 1944).",
+          sourceLabel: "Visit Iceland: Christmas in Iceland",
           sourceUrl: "https://www.visiticeland.com/article/christmas-in-iceland/",
           icon: "book"
         },
@@ -2408,8 +2488,8 @@
           region: "Sweden & Nordics \u2022 13 December",
           title: "Luciadagen & Nordic Candlelight",
           body: "In the darkest stretch of December, schools, workplaces, and town squares hold candlelit choral processions (luciat\u00e5g) before dawn, sharing warm spiced gl\u00f6gg and golden S-shaped saffron buns called lussekatter.",
-          dyk: "Before Sweden switched from the Julian to the Gregorian calendar in 1753, 13 December fell right around the astronomical winter solstice \u2014 which is why the celebration still brightens mid-December.",
-          sourceLabel: "Sweden.se \u2014 Lucia in Sweden",
+          dyk: "Before Sweden switched from the Julian to the Gregorian calendar in 1753, 13 December fell right around the astronomical winter solstice, which is why the celebration still brightens mid-December.",
+          sourceLabel: "Sweden.se: Lucia in Sweden",
           sourceUrl: "https://sweden.se/culture/celebrations/lucia-in-sweden",
           icon: "candle"
         },
@@ -2422,7 +2502,7 @@
           title: "Shab-e Yalda / Chella",
           body: "Families gather on the longest night of the year to stay awake together welcoming returning light, laying tables with ruby-red pomegranates and crimson watermelon slices to symbolise dawn\u2019s glow and vitality through winter.",
           dyk: "Guests open the Divan of 14th-century Persian poet Hafez at random to receive a poetic fortune (Fal-e Hafez). In December 2022, UNESCO inscribed Yald\u0101/Chella on its Intangible Cultural Heritage list.",
-          sourceLabel: "Wikipedia \u2014 Yalda Night (UNESCO 2022)",
+          sourceLabel: "Wikipedia: Yalda Night (UNESCO 2022)",
           sourceUrl: "https://en.wikipedia.org/wiki/Yalda_Night",
           icon: "pomegranate"
         },
@@ -2433,9 +2513,9 @@
           y: 47.5,
           region: "India \u2022 13\u201314 January",
           title: "Lohri & Makar Sankranti (Uttarayan)",
-          body: "Celebrated across India as Uttarayan \u2014 the sun\u2019s traditional northward journey \u2014 Lohri (13 Jan) gathers communities around winter bonfires, while solar-calendar Makar Sankranti (14 Jan) brings colourful kites, river dips, and harvest feasts like Pongal and Magh Bihu.",
-          dyk: "Axial precession over millennia shifted the calendar date of Makar Sankranti away from 21 December, yet it still preserves the ancient solar celebration of lengthening days \u2014 with millions flying kites across Gujarat\u2019s skies.",
-          sourceLabel: "Wikipedia \u2014 Makar Sankranti",
+          body: "Celebrated across India as Uttarayan (the sun\u2019s traditional northward journey), Lohri (13 Jan) gathers communities around winter bonfires, while solar-calendar Makar Sankranti (14 Jan) brings colourful kites, river dips, and harvest feasts like Pongal and Magh Bihu.",
+          dyk: "Axial precession over millennia shifted the calendar date of Makar Sankranti away from 21 December, yet it still preserves the ancient solar celebration of lengthening days, with millions flying kites across Gujarat\u2019s skies.",
+          sourceLabel: "Wikipedia: Makar Sankranti",
           sourceUrl: "https://en.wikipedia.org/wiki/Makar_Sankranti",
           icon: "kite"
         },
@@ -2447,8 +2527,8 @@
           region: "China & East Asia \u2022 21\u201323 December",
           title: "Dongzhi Festival (Winter\u2019s Extreme)",
           body: "Rooted in the Han Dynasty (206 BCE\u2013220 CE) and yin\u2013yang philosophy, Dongzhi marks the turning point when positive yang light begins returning. In southern China, families share sweet tangyuan glutinous rice balls (echoing tuanyuan, family reunion).",
-          dyk: "In northern China, steaming jiaozi dumplings are the classic Dongzhi meal \u2014 folklore credits Han physician Zhang Zhongjing with distributing mutton-and-herb dumplings to protect workers\u2019 ears from frostbite.",
-          sourceLabel: "Wikipedia \u2014 Dongzhi Festival",
+          dyk: "In northern China, steaming jiaozi dumplings are the classic Dongzhi meal; folklore credits Han physician Zhang Zhongjing with distributing mutton-and-herb dumplings to protect workers\u2019 ears from frostbite.",
+          sourceLabel: "Wikipedia: Dongzhi Festival",
           sourceUrl: "https://en.wikipedia.org/wiki/Dongzhi_Festival",
           icon: "bowl"
         },
@@ -2461,7 +2541,7 @@
           title: "T\u014dji & Fragrant Yuzuyu Baths",
           body: "Popularised in the Edo period (1603\u20131868), households float aromatic yellow yuzu citrus fruits in steaming hot baths (yuzuyu) to warm body and spirit, and eat stored kabocha winter squash for resilience and good fortune.",
           dyk: "The tradition delights in Japanese wordplay: t\u014dji (winter solstice) sounds like t\u014dji (hot-spring cure), and yuzu echoes y\u016bz\u016b (flexibility). Several Japanese zoos even treat capybaras to steaming yuzu baths!",
-          sourceLabel: "Wikipedia \u2014 Yuzu & T\u014dji Yuzuyu Baths",
+          sourceLabel: "Wikipedia: Yuzu & T\u014dji Yuzuyu Baths",
           sourceUrl: "https://en.wikipedia.org/wiki/Yuzu#Other_uses",
           icon: "citrus"
         },
@@ -2472,9 +2552,9 @@
           y: 38.5,
           region: "Northern Arizona, USA \u2022 ~21 December",
           title: "Soyal (Hopi Winter Solstice)",
-          body: "Held around 21 December inside sacred underground kivas, Soyal is one of the oldest ceremonies in the Hopi calendar \u2014 ceremonially coaxing the sun to turn back toward summer and welcoming returning Katsinam (Kachina spirits).",
+          body: "Held around 21 December inside sacred underground kivas, Soyal is one of the oldest ceremonies in the Hopi calendar, ceremonially coaxing the sun to turn back toward summer and welcoming returning Katsinam (Kachina spirits).",
           dyk: "Participants craft feathered prayer sticks (pahos) with native pine needles to bless homes, fields, and community renewal for the coming year.",
-          sourceLabel: "Wikipedia \u2014 Soyal (Hopi Winter Solstice)",
+          sourceLabel: "Wikipedia: Soyal (Hopi Winter Solstice)",
           sourceUrl: "https://en.wikipedia.org/wiki/Soyal",
           icon: "sun"
         },
@@ -2487,7 +2567,7 @@
           title: "Inti Raymi (Festival of the Sun)",
           body: "In the Southern Hemisphere, midwinter arrives in June. Inti Raymi (Quechua for \u2018Sun Festival\u2019) honours the Inca sun god Inti at the winter solstice and Inca New Year, spanning Cusco\u2019s Qorikancha temple, Plaza de Armas, and Sacsayhuam\u00e1n.",
           dyk: "Banned by Spanish colonial authorities in the 16th century, Inti Raymi was revived as a grand public ceremony in 1944 and remains one of South America\u2019s largest cultural festivals.",
-          sourceLabel: "Wikipedia \u2014 Inti Raymi (Festival of the Sun)",
+          sourceLabel: "Wikipedia: Inti Raymi (Festival of the Sun)",
           sourceUrl: "https://en.wikipedia.org/wiki/Inti_Raymi",
           icon: "sun"
         },
@@ -2498,9 +2578,9 @@
           y: 82.0,
           region: "Aotearoa New Zealand \u2022 June / July",
           title: "Matariki (M\u0101ori New Year)",
-          body: "The midwinter pre-dawn reappearance of Matariki (the Pleiades star cluster) signals Te M\u0101tahi o te Tau \u2014 a season to remember loved ones who have passed, celebrate with wh\u0101nau, and look ahead to the coming harvest.",
+          body: "The midwinter pre-dawn reappearance of Matariki (the Pleiades star cluster) signals Te M\u0101tahi o te Tau: a season to remember loved ones who have passed, celebrate with wh\u0101nau, and look ahead to the coming harvest.",
           dyk: "Enacted under the Te K\u0101hui o Matariki Public Holiday Act 2022, New Zealand marked its first official Matariki national holiday on 24 June 2022 with a pre-dawn hautapu ceremony at Te Papa in Wellington.",
-          sourceLabel: "Te Papa \u2014 Matariki, the M\u0101ori New Year",
+          sourceLabel: "Te Papa: Matariki, the M\u0101ori New Year",
           sourceUrl: "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/matariki-maori-new-year",
           icon: "stars"
         }
@@ -3719,7 +3799,7 @@
       function renderStarCardModal() {
         const signOffText = SIGN_OFF_NAME.trim()
           ? "Warmest wishes,\n" + SIGN_OFF_NAME.trim()
-          : "Warmest wishes for the season";
+          : "Warmest wishes for the season from SMT xxx";
 
         modalBody.innerHTML =
           '<div class="foil-card-frame">' +
@@ -3730,8 +3810,9 @@
             '<svg class="card-emblem" width="52" height="52" viewBox="0 0 60 60" aria-hidden="true">' +
               '<polygon points="30,4 37,22 56,23 41,35 46,54 30,43 14,54 19,35 4,23 23,22" fill="#f0c869" stroke="#fff3cd" stroke-width="1.4" stroke-linejoin="round"/>' +
             '</svg>' +
-            '<h2 id="modal-title" class="card-title">Happy Holidays &amp; Happy New Year!</h2>' +
-            '<p class="card-copy">Wishing the whole team a restful, joyful break and a brilliant start to the New Year. Thank you for everything this year\u2014now step away from the inbox and enjoy some well-earned downtime!</p>' +
+            '<h2 id="modal-title" class="card-title">Thank you!</h2>' +
+            '<p class="card-copy">Wishing the whole team a restful, joyful break and a brilliant start to the New Year.</p>' +
+            '<p class="card-copy">Thank you for all your hard work this year! Brighter days to come. Enjoy the break and well-earned rest.</p>' +
             '<p class="card-signoff" id="card-signoff-el"></p>' +
             '<button id="relaunch-sparkles-btn" class="btn-foil" type="button">More sparkles</button>' +
             '<p id="sparkle-motion-note" class="motion-note" hidden>Sparkles rest quietly while snow motion is paused.</p>' +
@@ -3754,7 +3835,7 @@
             '<article class="a4-sheet" aria-label="BMPJ Article Page 1 of 2">' +
               '<div class="bmpj-masthead">' +
                 '<span class="bmpj-logo">THE BMPJ</span>' +
-                '<span class="bmpj-issue">The British Mince-Pie Journal (BMPJ) &mdash; Seasonal Special Issue</span>' +
+                '<span class="bmpj-issue">The British Mince-Pie Journal (BMPJ) &bull; Seasonal Special Issue</span>' +
               '</div>' +
               '<div class="bmpj-cite-bar">' +
                 '<span>December 2026 &bull; Vol 395 &bull; pp 1&ndash;2</span>' +
@@ -3954,7 +4035,7 @@
             buildChecklistHtml("wine", wineIngredients) +
             '<p class="recipe-subhead">Method</p>' +
             '<p class="recipe-method-box">Simmer everything on low heat for 10 minutes (do not boil). Cool and infuse for 30 minutes, then reheat gently to serve.</p>' +
-            '<p class="recipe-source-wrap"><a class="recipe-source-link" href="https://www.bbcgoodfood.com/recipes/mulled-wine" target="_blank" rel="noopener noreferrer">Source: BBC Good Food &mdash; Mulled Wine &#8599;</a></p>' +
+            '<p class="recipe-source-wrap"><a class="recipe-source-link" href="https://www.bbcgoodfood.com/recipes/mulled-wine" target="_blank" rel="noopener noreferrer">Source: BBC Good Food (Mulled Wine) &#8599;</a></p>' +
           '</section>' +
           '<section id="panel-apple" role="tabpanel" aria-labelledby="tab-apple" hidden>' +
             '<div class="drink-heading-row">' +
@@ -3965,7 +4046,7 @@
             buildChecklistHtml("apple", appleIngredients) +
             '<p class="recipe-subhead">Method</p>' +
             '<p class="recipe-method-box">Simmer gently for 5&ndash;10 minutes until fragrant. Sweeten with a touch of honey if needed, strain, and serve warm.</p>' +
-            '<p class="recipe-source-wrap"><a class="recipe-source-link" href="https://www.bbcgoodfood.com/recipes/mulled-apple-juice" target="_blank" rel="noopener noreferrer">Source: BBC Good Food &mdash; Mulled Apple Juice &#8599;</a></p>' +
+            '<p class="recipe-source-wrap"><a class="recipe-source-link" href="https://www.bbcgoodfood.com/recipes/mulled-apple-juice" target="_blank" rel="noopener noreferrer">Source: BBC Good Food (Mulled Apple Juice) &#8599;</a></p>' +
           '</section>' +
           '<section id="panel-kids" role="tabpanel" aria-labelledby="tab-kids" hidden>' +
             '<div class="drink-heading-row">' +
@@ -3976,7 +4057,7 @@
             buildChecklistHtml("kids", kidsIngredients) +
             '<p class="recipe-subhead">Method</p>' +
             '<p class="recipe-method-box">Fill a mug with skimmed milk, add 1&ndash;2 squares of very dark chocolate, a pinch of cinnamon, and a dribble of honey, then warm gently in the microwave or a small pan until melted and steaming. Serve with an optional low-fat oaty biscuit.</p>' +
-            '<p class="recipe-source-wrap"><a class="recipe-source-link" href="https://www.bbcgoodfood.com/recipes/spiced-hot-choc" target="_blank" rel="noopener noreferrer">Source: BBC Good Food &mdash; Spiced Hot Choc &#8599;</a></p>' +
+            '<p class="recipe-source-wrap"><a class="recipe-source-link" href="https://www.bbcgoodfood.com/recipes/spiced-hot-choc" target="_blank" rel="noopener noreferrer">Source: BBC Good Food (Spiced Hot Choc) &#8599;</a></p>' +
           '</section>';
 
         const tabKeys = ["wine", "apple", "kids"];
@@ -4155,7 +4236,7 @@
               '</svg>' +
             '</button>' +
           '</div>' +
-          '<div id="motto-slip-wrap" class="motto-slip-wrap" hidden>' +
+          '<div id="motto-slip-wrap" class="motto-slip-wrap" aria-hidden="true">' +
             '<div class="motto-slip">' +
               '<p id="motto-setup" class="motto-setup"></p>' +
               '<div class="motto-crease">' +
@@ -4185,7 +4266,9 @@
           stageEl.classList.toggle("is-pulled", crackerPulled);
           visualBtn.classList.toggle("is-pulled", crackerPulled);
           visualBtn.disabled = crackerPulled;
-          slipWrapEl.hidden = !crackerPulled;
+          slipWrapEl.classList.toggle("is-revealed", crackerPulled);
+          slipWrapEl.setAttribute("aria-hidden", crackerPulled ? "false" : "true");
+          flapBtn.disabled = !crackerPulled;
 
           setupEl.textContent = item.setup;
           punchlineEl.textContent = item.punchline;
@@ -4230,7 +4313,7 @@
           crackerPulled = false;
           punchlineRevealed = false;
           renderCrackerModal();
-          document.getElementById("cracker-primary-btn").focus();
+          document.getElementById("pull-cracker-btn").focus();
         });
 
         syncCracker();
@@ -4337,7 +4420,7 @@
               '<figure class="almanac-photo-wrap">' +
                 '<img id="almanac-photo" class="almanac-photo" alt="" />' +
               '</figure>' +
-              '<div>' +
+              '<div class="almanac-text-col">' +
                 '<p id="almanac-body" class="almanac-body"></p>' +
                 '<div id="almanac-dyk" class="almanac-dyk"></div>' +
                 '<div id="almanac-source" class="almanac-source"></div>' +
@@ -4395,7 +4478,7 @@
             pin.style.top = coords.y + "%";
             pin.setAttribute("data-festival-pin", fest.id);
             pin.setAttribute("aria-pressed", isCurrent ? "true" : "false");
-            pin.setAttribute("aria-label", fest.shortLabel + " — " + fest.region);
+            pin.setAttribute("aria-label", fest.shortLabel + ", " + fest.region);
             pin.addEventListener("click", function () {
               currentFestivalIndex = idx;
               syncFestival();
